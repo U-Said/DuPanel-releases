@@ -505,22 +505,43 @@ jobs:
           flutter build ios --simulator --debug
           bash tool/ios/package_ios.sh simulator build/ios/iphonesimulator/Runner.app
 
-      - name: Проверка в симуляторе iPhone (запуск и снимок экрана)
+      - name: Проверка в симуляторе iPhone и iPad (запуск и снимки экрана)
         run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
-          echo "Симулятор: $UDID"
-          xcrun simctl boot "$UDID"
-          xcrun simctl bootstatus "$UDID" -b > /dev/null
-          xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
-          xcrun simctl launch "$UDID" tj.dupanel
-          sleep 40
-          xcrun simctl io "$UDID" screenshot DuPanel-iOS-simulator.png
-          if ! xcrun simctl spawn "$UDID" launchctl list | grep -q 'tj.dupanel'; then
-            echo "::error::DuPanel в симуляторе не работает"
-            xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "Runner"' | tail -80
-            exit 1
-          fi
-          echo "DuPanel работает в симуляторе"
+          APP=build/ios/iphonesimulator/Runner.app
+          udid() {
+            xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('$1')))"
+          }
+          # Demo folders and files in DuPanel's own folder (Files → On My iPhone → DuPanel).
+          seed() {
+            D="$(xcrun simctl get_app_container "$1" tj.dupanel data)/Documents"
+            mkdir -p "$D"/{Documents,Downloads,Music,Photos,Projects,Videos}
+            cp README.md CHANGELOG.md "$D/Documents/"
+            cp tool/icon_master.png "$D/Photos/DuPanel icon.png"
+            cp ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png "$D/Photos/App icon.png"
+            cp pubspec.yaml "$D/Projects/"
+            printf 'DuPanel on iPhone\n' > "$D/Notes.txt"
+            (cd "$D/Documents" && zip -q ../Downloads/Documents.zip README.md CHANGELOG.md)
+          }
+          ok=1
+          for dev in iPhone iPad; do
+            U=$(udid "$dev"); echo "$dev: $U"
+            xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b > /dev/null
+            xcrun simctl install "$U" "$APP"
+            seed "$U"
+            for look in light dark; do
+              xcrun simctl ui "$U" appearance $look
+              xcrun simctl terminate "$U" tj.dupanel 2>/dev/null || true
+              xcrun simctl launch "$U" tj.dupanel
+              sleep 40
+              xcrun simctl io "$U" screenshot "DuPanel-iOS-$dev-$look.png"
+              if ! xcrun simctl spawn "$U" launchctl list | grep -q 'tj.dupanel'; then
+                echo "::error::DuPanel на $dev ($look) не работает"; ok=0
+                xcrun simctl spawn "$U" log show --last 3m --style compact --predicate 'process == "Runner"' | tail -80
+              fi
+            done
+            xcrun simctl shutdown "$U"
+          done
+          [ $ok = 1 ] && echo "DuPanel работает на iPhone и iPad" || exit 1
 
       - uses: actions/upload-artifact@v4
         with:
@@ -528,7 +549,7 @@ jobs:
           path: |
             DuPanel-iOS.ipa
             DuPanel-iOS-simulator.zip
-            DuPanel-iOS-simulator.png
+            DuPanel-iOS-*.png
           if-no-files-found: error
           retention-days: 3
 

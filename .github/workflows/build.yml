@@ -1,4 +1,4 @@
-# Сборка DuPanel для Windows x64/ARM64, macOS и Linux из закрытого репозитория U-Said/DuPanel.
+# Сборка DuPanel для Windows x64/ARM64, macOS, Linux и iOS из закрытого репозитория U-Said/DuPanel.
 # Код берётся ключом развёртывания (только чтение, секрет DUPANEL_DEPLOY_KEY) и в этот открытый
 # репозиторий не попадает: наружу выходят только готовые пакеты, которые job «publish»
 # добавляет в выпуск. Запуск — только вручную владельцем (workflow_dispatch); секреты недоступны
@@ -25,7 +25,7 @@ on:
       targets:
         description: "Что собирать"
         type: choice
-        options: [all, windows, macos, linux]
+        options: [all, windows, macos, linux, ios]
         default: all
       mac_runner:
         description: "Сервер для macOS (если у GitHub нет свободных Mac на Apple Silicon — Intel)"
@@ -463,6 +463,57 @@ jobs:
           path: DuPanel-macOS.zip
           retention-days: 3
 
+  # iOS (17th release): iPhone / iPad. DuPanel-iOS.ipa is unsigned (installed with the user's own
+  # Apple ID until DuPanel is in the App Store); DuPanel-iOS-simulator.zip is the same app for the
+  # iOS Simulator (Appetize.io): Flutter builds simulator apps only in debug mode.
+  ios:
+    if: inputs.targets == 'all' || inputs.targets == 'ios'
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: U-Said/DuPanel
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.DUPANEL_DEPLOY_KEY }}
+          persist-credentials: false
+
+      - name: Flutter 3.50.0
+        run: |
+          git clone --depth 1 -b 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Flutter doctor
+        run: |
+          flutter config --no-analytics
+          flutter --version
+          flutter doctor -v
+
+      - name: Сборка iOS (iPhone и iPad, без подписи)
+        run: flutter build ios --release --no-codesign
+
+      - name: DuPanel-iOS.ipa
+        run: |
+          APP=build/ios/iphoneos/Runner.app
+          plutil -p "$APP/Info.plist" | grep -E 'CFBundle(Identifier|ShortVersionString|DisplayName)|MinimumOSVersion|UIFileSharingEnabled'
+          echo "Runner: $(lipo -archs "$APP/Runner")"
+          ls "$APP/Frameworks"
+          bash tool/ios/package_ios.sh device "$APP"
+
+      - name: Сборка для симулятора (Appetize)
+        run: |
+          flutter build ios --simulator --debug
+          bash tool/ios/package_ios.sh simulator build/ios/iphonesimulator/Runner.app
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DuPanel-iOS
+          path: |
+            DuPanel-iOS.ipa
+            DuPanel-iOS-simulator.zip
+          if-no-files-found: error
+          retention-days: 3
+
   # DuPanel-7zip-sources.tar for the Windows, Linux and macOS releases (LGPL: the source next to the
   # object code): the official 7-Zip source package (SHA-256 pinned in third_party/7zip/sevenzip.cmake),
   # the scripts that fetch and check the official 7-Zip programs, and SOURCES.txt with the exact
@@ -660,7 +711,7 @@ jobs:
   # Готовые пакеты — в выпуск DuPanel-releases (постоянные имена, на них ведёт README).
   publish:
     if: always() && inputs.publish && inputs.release != '' && !cancelled()
-    needs: [libmpv-windows, windows, macos, linux, sources-7zip]
+    needs: [libmpv-windows, windows, macos, linux, ios, sources-7zip]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -674,7 +725,7 @@ jobs:
         run: |
           set -e
           files=()
-          for f in DuPanel-Windows.zip DuPanel-Windows-arm64.zip DuPanel-macOS.zip DuPanel-Linux.tar.gz DuPanel-libmpv-windows-sources.tar DuPanel-7zip-sources.tar DuPanel-libmpv-linux-sources.tar DuPanel-linux-system-libs-sources.tar; do
+          for f in DuPanel-Windows.zip DuPanel-Windows-arm64.zip DuPanel-macOS.zip DuPanel-iOS.ipa DuPanel-Linux.tar.gz DuPanel-libmpv-windows-sources.tar DuPanel-7zip-sources.tar DuPanel-libmpv-linux-sources.tar DuPanel-linux-system-libs-sources.tar; do
             p=$(find dl -name "$f" -type f | head -1)
             [ -n "$p" ] && files+=("$p") || echo "::warning::нет $f"
           done

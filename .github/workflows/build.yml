@@ -505,12 +505,30 @@ jobs:
           flutter build ios --simulator --debug
           bash tool/ios/package_ios.sh simulator build/ios/iphonesimulator/Runner.app
 
+      - name: Проверка в симуляторе iPhone (запуск и снимок экрана)
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          echo "Симулятор: $UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b > /dev/null
+          xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
+          xcrun simctl launch "$UDID" tj.dupanel
+          sleep 40
+          xcrun simctl io "$UDID" screenshot DuPanel-iOS-simulator.png
+          if ! xcrun simctl spawn "$UDID" launchctl list | grep -q 'tj.dupanel'; then
+            echo "::error::DuPanel в симуляторе не работает"
+            xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "Runner"' | tail -80
+            exit 1
+          fi
+          echo "DuPanel работает в симуляторе"
+
       - uses: actions/upload-artifact@v4
         with:
           name: DuPanel-iOS
           path: |
             DuPanel-iOS.ipa
             DuPanel-iOS-simulator.zip
+            DuPanel-iOS-simulator.png
           if-no-files-found: error
           retention-days: 3
 

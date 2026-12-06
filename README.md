@@ -6,6 +6,8 @@ Dual-pane file manager in the spirit of Total Commander — for Windows, macOS, 
 
 ## Download
 
+By downloading DuPanel, you agree to the Terms of Use: https://dupanel.dev/terms
+
 Versions: **Android 2.14**, Windows / macOS / Linux **1.13**. From the 14th release each system has its own first digit: Windows 1.xx, Android 2.xx, Linux 3.xx, macOS 4.xx.
 
 | Platform | File |
@@ -54,6 +56,8 @@ DuPanel is free. If it helps you, you can [support the author with a voluntary d
 **Сайт: [dupanel.dev](https://dupanel.dev)**
 
 ### Скачать
+
+Скачивая DuPanel, вы принимаете Условия использования: https://dupanel.dev/terms
 
 Версии: **Android 2.14**, Windows / macOS / Linux **1.13**. С 14-го выпуска у каждой системы своя первая цифра: Windows 1.xx, Android 2.xx, Linux 3.xx, macOS 4.xx.
 

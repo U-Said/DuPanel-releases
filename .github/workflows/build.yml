@@ -408,6 +408,14 @@ jobs:
           flutter --version
           flutter doctor -v
 
+      # The real system calls that Windows tests can't reach: chmod of the settings file, the
+      # temporary folder, getxattr / setxattr of the quarantine mark (also on FTP downloads).
+      - name: Тесты POSIX (права файлов, временная папка, карантин)
+        run: |
+          flutter pub get
+          flutter test test/temp_root_test.dart test/settings_file_test.dart test/quarantine_test.dart
+          flutter test test/net_test.dart --plain-name "FTP end-to-end macOS:"
+
       - name: Сборка macOS
         run: flutter build macos --release
 
@@ -623,6 +631,13 @@ jobs:
           flutter config --no-analytics --enable-linux-desktop
           flutter --version
           flutter doctor -v
+
+      # The real system calls that Windows tests can't reach: geteuid, statx and chmod of the
+      # temporary folder (DuPanel-<uid>, 0700), chmod of the settings file and folder, folder modes.
+      - name: Тесты POSIX (права файлов, временная папка, карантин)
+        run: |
+          flutter pub get
+          flutter test test/temp_root_test.dart test/settings_file_test.dart test/quarantine_test.dart
 
       - name: Сборка Linux
         # Linux is 3.xx: pubspec 1.1.4+114 is built as 3.1.4+114 (lib/core/version.dart).

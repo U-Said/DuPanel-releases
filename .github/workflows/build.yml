@@ -413,7 +413,7 @@ jobs:
       - name: Тесты POSIX (права файлов, временная папка, карантин)
         run: |
           flutter pub get
-          flutter test test/temp_root_test.dart test/settings_file_test.dart test/quarantine_test.dart
+          flutter test test/temp_root_test.dart test/settings_file_test.dart test/quarantine_test.dart test/copy_mode_test.dart
           flutter test test/net_test.dart --plain-name "FTP end-to-end macOS:"
 
       - name: Сборка macOS
@@ -609,18 +609,6 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           echo "MPV_PREFIX=$RUNNER_TEMP/libmpv-prefix" >> "$GITHUB_ENV"
 
-      - name: Кэш libmpv
-        id: libmpv-cache
-        uses: actions/cache@v4
-        with:
-          path: ${{ runner.temp }}/libmpv-prefix
-          key: libmpv-linux-x64-${{ hashFiles('tool/linux/build_libmpv.sh') }}
-
-      # Своя libmpv со всеми кодеками (в Ubuntu 22.04 только mpv 0.34 и FFmpeg 4.4, без HEIC и JPEG XL).
-      - name: Сборка libmpv (FFmpeg, dav1d, libjxl, libplacebo, libass)
-        if: steps.libmpv-cache.outputs.cache-hit != 'true'
-        run: PREFIX="$MPV_PREFIX" WORK="$RUNNER_TEMP/libmpv-src" bash tool/linux/build_libmpv.sh
-
       - name: Flutter 3.50.0
         run: |
           git clone --depth 1 -b 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
@@ -634,10 +622,23 @@ jobs:
 
       # The real system calls that Windows tests can't reach: geteuid, statx and chmod of the
       # temporary folder (DuPanel-<uid>, 0700), chmod of the settings file and folder, folder modes.
+      # Before the libmpv build: a failure shows in minutes, not after FFmpeg is compiled.
       - name: Тесты POSIX (права файлов, временная папка, карантин)
         run: |
           flutter pub get
-          flutter test test/temp_root_test.dart test/settings_file_test.dart test/quarantine_test.dart
+          flutter test test/temp_root_test.dart test/settings_file_test.dart test/quarantine_test.dart test/copy_mode_test.dart
+
+      - name: Кэш libmpv
+        id: libmpv-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/libmpv-prefix
+          key: libmpv-linux-x64-${{ hashFiles('tool/linux/build_libmpv.sh') }}
+
+      # Своя libmpv со всеми кодеками (в Ubuntu 22.04 только mpv 0.34 и FFmpeg 4.4, без HEIC и JPEG XL).
+      - name: Сборка libmpv (FFmpeg, dav1d, libjxl, libplacebo, libass)
+        if: steps.libmpv-cache.outputs.cache-hit != 'true'
+        run: PREFIX="$MPV_PREFIX" WORK="$RUNNER_TEMP/libmpv-src" bash tool/linux/build_libmpv.sh
 
       - name: Сборка Linux
         # Linux is 3.xx: pubspec 1.1.4+114 is built as 3.1.4+114 (lib/core/version.dart).
@@ -653,6 +654,14 @@ jobs:
           # LGPL: the scripts that control the compilation of the bundled libmpv go with it.
           mkdir -p build/linux/x64/release/bundle/licenses/libmpv
           cp tool/linux/build_libmpv.sh tool/linux/bundle_libs.sh build/linux/x64/release/bundle/licenses/libmpv/
+
+      # The player as DuPanel opens a file (openInPlayer: stop, the playlist emptied, the file added,
+      # no playlist file written), on the libmpv.so.2 of the package. Not yet known to be stable on the
+      # runner (no sound card): a failure shows in the log but does not fail the job.
+      - name: Тесты плеера с libmpv из пакета
+        continue-on-error: true
+        timeout-minutes: 10
+        run: DUPANEL_LIBMPV="$PWD/build/linux/x64/release/bundle/lib/libmpv.so.2" flutter test test/media_open_test.dart
 
       # DuPanel is closed source: nothing GPL. libmpv.so.2 — the same check as libmpv-2.dll on Windows:
       # FFmpeg's configuration inside it has no --enable-gpl, --enable-version3 or --enable-nonfree and

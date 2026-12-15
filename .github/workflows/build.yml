@@ -245,6 +245,85 @@ jobs:
           & $z l -slt -sccUTF-8 "$env:RUNNER_TEMP/t.7z" | Select-String '^(Type|Path) = '
           if ($LASTEXITCODE) { throw "7z l: $LASTEXITCODE" }
 
+      # The self-update (docs/update-check-22.md §4.3.1 step 8, NEW-2, NEW-3): DuPanel.files (the
+      # program's top-level entries, so the next update knows what belongs to the program) and
+      # DuPanel.helper (the DLLs the helper needs next to DuPanel.exe: the non-delay-loaded imports
+      # that are not Windows', i.e. the VC++ runtime). flutter_windows.dll and every plugin DLL must be
+      # delay-loaded (windows/CMakeLists.txt); any other import fails the build here. Then the helper
+      # folder is built as DuPanel builds it and `--apply-update --self-test` must load the VC++ DLLs
+      # from that folder (not from System32, where the runner has the redist) and no flutter_windows.dll.
+      - name: Помощник обновления — DuPanel.files, DuPanel.helper, импорты и самопроверка
+        shell: pwsh
+        run: |
+          $rel = (Get-ChildItem build\windows -Recurse -Filter DuPanel.exe | Where-Object FullName -like '*Release*' | Select-Object -First 1).DirectoryName
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          $dumpbin = (Get-ChildItem "$vs\VC\Tools\MSVC" -Recurse -Filter dumpbin.exe | Select-Object -First 1).FullName
+          $section = ''; $direct = @(); $delayed = @()
+          foreach ($line in & $dumpbin /nologo /dependents "$rel\DuPanel.exe") {
+            if ($line -match 'Image has the following dependencies') { $section = 'direct'; continue }
+            if ($line -match 'Image has the following delay load dependencies') { $section = 'delay'; continue }
+            if ($line -match 'Summary') { $section = '' }
+            if ($line -match '^\s+(\S+\.dll)\s*$') {
+              if ($section -eq 'direct') { $direct += $Matches[1].ToLower() } elseif ($section -eq 'delay') { $delayed += $Matches[1].ToLower() }
+            }
+          }
+          "Direct imports: $($direct -join ', ')"
+          "Delay-loaded:   $($delayed -join ', ')"
+          if ($delayed -notcontains 'flutter_windows.dll') { throw 'flutter_windows.dll is not delay-loaded (windows/runner/CMakeLists.txt)' }
+          $os = '^(kernel32|user32|gdi32|advapi32|shell32|ole32|oleaut32|shlwapi|comctl32|dwmapi|version|winhttp|ws2_32|bcrypt|ntdll)\.dll$|^api-ms-win-'
+          $crt = '^(msvcp140(_\d+)?|vcruntime140(_\d+)?)\.dll$'
+          $helper = @(); $bad = @()
+          foreach ($d in $direct) {
+            if ($d -match $os) { continue }
+            if ($d -match $crt) { $helper += $d; continue }
+            $bad += $d
+          }
+          if ($bad) { throw "Not delay-loaded and not the VC++ runtime (add it to /DELAYLOAD): $($bad -join ', ')" }
+          if (-not $helper) { throw 'No VC++ runtime import found: DuPanel.helper would be empty' }
+          foreach ($h in $helper) { if (-not (Test-Path "$rel\$h")) { throw "DuPanel.helper names $h, which is not in the package" } }
+          $utf8 = New-Object System.Text.UTF8Encoding($false)
+          [IO.File]::WriteAllText("$rel\DuPanel.helper", (($helper | Sort-Object) -join "`n") + "`n", $utf8)
+          $files = @((Get-ChildItem -Force $rel | ForEach-Object Name) + 'DuPanel.files' + 'DuPanel.helper' | Sort-Object -Unique)
+          if ($files | Where-Object { $_ -match '^(DuPanel\.json|DuPanel\.installed|\.dupanel-)' }) { throw 'The package holds a settings file or an update folder' }
+          [IO.File]::WriteAllText("$rel\DuPanel.files", ($files -join "`n") + "`n", $utf8)
+          "DuPanel.helper: $($helper -join ', ')"
+          "DuPanel.files:  $($files -join ', ')"
+          # The helper folder exactly as DuPanel builds it: DuPanel.exe + the names in DuPanel.helper.
+          $h = Join-Path $env:RUNNER_TEMP 'helper-selftest'
+          Remove-Item -Recurse -Force $h -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force $h | Out-Null
+          Copy-Item "$rel\DuPanel.exe" $h
+          foreach ($n in $helper) { Copy-Item "$rel\$n" $h }
+          $p = Start-Process -FilePath "$h\DuPanel.exe" -ArgumentList '--apply-update', '--self-test' -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$env:RUNNER_TEMP\selftest.txt"
+          $out = Get-Content "$env:RUNNER_TEMP\selftest.txt"
+          $out
+          if ($p.ExitCode -ne 0) { throw "--self-test: exit code $($p.ExitCode)" }
+          if ($out[-1] -ne 'OK') { throw '--self-test did not end with OK' }
+          if ($out | Where-Object { $_ -match '^(FOREIGN|FLUTTER) ' -or $_ -match 'flutter_windows\.dll' }) { throw '--self-test: a foreign module or flutter_windows.dll was loaded' }
+          foreach ($n in $helper) {
+            $own = $out | Where-Object { $_ -like "own *" -and (Split-Path ($_.Substring(4)) -Leaf) -eq $n -and (Split-Path ($_.Substring(4)) -Parent) -eq $h }
+            if (-not $own) { throw "--self-test: $n was not loaded from the helper folder" }
+          }
+          Remove-Item -Recurse -Force $h
+
+      # The swap, the journal and the recovery of the helper (windows/runner/test, §12): on the runner's
+      # temp folder and on a subst drive (exeDir on another drive than %TEMP%).
+      - name: Тесты помощника обновления
+        shell: pwsh
+        run: |
+          $a = if ('${{ matrix.arch }}' -eq 'arm64') { 'ARM64' } else { 'x64' }
+          cmake -S windows/runner/test -B build/update_apply_test -A $a
+          if ($LASTEXITCODE) { throw 'cmake configure' }
+          cmake --build build/update_apply_test --config Release
+          if ($LASTEXITCODE) { throw 'cmake build' }
+          $root = Join-Path $env:RUNNER_TEMP 'subst-root'
+          New-Item -ItemType Directory -Force $root | Out-Null
+          subst U: $root
+          try {
+            & build\update_apply_test\Release\update_apply_test.exe "$env:RUNNER_TEMP\dpu-test" 'U:\dpu-test'
+            if ($LASTEXITCODE) { throw "update_apply_test: $LASTEXITCODE" }
+          } finally { subst U: /D }
+
       - name: Проверка архитектуры и архив
         shell: pwsh
         run: |
@@ -723,6 +802,12 @@ jobs:
           cp linux/packaging/install.sh linux/packaging/README.txt "$B/"
           chmod +x "$B/dupanel" "$B/install.sh"
           mkdir -p out && cp -r "$B" out/DuPanel
+          # DuPanel.files (update check, docs/update-check-22.md §4.3/§4.4, NEW-2): the program's own
+          # top-level entries, itself included; the next update moves exactly these and carries any
+          # other entry of the user's into the new folder.
+          (cd out/DuPanel && { ls -A; echo DuPanel.files; } | LC_ALL=C sort -u > DuPanel.files)
+          cat out/DuPanel/DuPanel.files
+          for n in dupanel lib data DuPanel.files; do grep -qx "$n" out/DuPanel/DuPanel.files || { echo "DuPanel.files без $n"; exit 1; }; done
           tar -C out -czf DuPanel-Linux.tar.gz DuPanel
           ls -la DuPanel-Linux.tar.gz
 

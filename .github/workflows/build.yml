@@ -134,10 +134,12 @@ jobs:
             cpu: x86_64
             runner: windows-latest
             artifact: DuPanel-Windows
+            setup: DuPanel-Setup
           - arch: arm64
             cpu: aarch64
             runner: windows-11-arm
             artifact: DuPanel-Windows-arm64
+            setup: DuPanel-Setup-arm64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     steps:
@@ -380,6 +382,33 @@ jobs:
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.artifact }}.zip
+          retention-days: 3
+
+      # DuPanel-Setup.exe / DuPanel-Setup-arm64.exe (23rd release, owner 17.12.2026; docs/installer-23.md):
+      # the same Release folder as the zip (DuPanel.files and DuPanel.helper are in it), compiled by
+      # Inno Setup 6 (the pinned official installer, SHA-256 checked, installed per user on the runner).
+      # Per user, no administrator rights: %LOCALAPPDATA%\Programs\DuPanel, the Apps entry in HKCU.
+      - name: Установщик ${{ matrix.arch }} (Inno Setup)
+        shell: pwsh
+        run: |
+          $rel = (Get-ChildItem build\windows -Recurse -Filter DuPanel.exe | Where-Object FullName -like '*Release*' | Select-Object -First 1).DirectoryName
+          tool/windows/make_installer.ps1 -Release $rel -Arch ${{ matrix.arch }} -Out "${{ matrix.setup }}.exe" -InstallInno
+
+      # On this runner: silent install, the files, the HKCU Uninstall key and the Start menu shortcut,
+      # the installed DuPanel.exe --apply-update --self-test, an upgrade over itself (settings kept, a
+      # dropped DLL and the update folder removed), then the uninstall (program files, key and shortcut
+      # gone, the settings kept). Any mismatch fails the job.
+      - name: Проверка установщика — установка, обновление поверх, удаление
+        shell: pwsh
+        run: |
+          $rel = (Get-ChildItem build\windows -Recurse -Filter DuPanel.exe | Where-Object FullName -like '*Release*' | Select-Object -First 1).DirectoryName
+          tool/windows/test_installer.ps1 -Setup "${{ matrix.setup }}.exe" -Release $rel
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.setup }}
+          path: ${{ matrix.setup }}.exe
+          if-no-files-found: error
           retention-days: 3
 
       # Microsoft Store: the same Release folder (already checked above) as an MSIX package, after the
@@ -873,7 +902,7 @@ jobs:
         run: |
           set -e
           files=()
-          for f in DuPanel-Windows.zip DuPanel-Windows-arm64.zip DuPanel-macOS.zip DuPanel-iOS.ipa DuPanel-Linux.tar.gz DuPanel-libmpv-windows-sources.tar DuPanel-7zip-sources.tar DuPanel-libmpv-linux-sources.tar DuPanel-linux-system-libs-sources.tar; do
+          for f in DuPanel-Windows.zip DuPanel-Windows-arm64.zip DuPanel-Setup.exe DuPanel-Setup-arm64.exe DuPanel-macOS.zip DuPanel-iOS.ipa DuPanel-Linux.tar.gz DuPanel-libmpv-windows-sources.tar DuPanel-7zip-sources.tar DuPanel-libmpv-linux-sources.tar DuPanel-linux-system-libs-sources.tar; do
             p=$(find dl -name "$f" -type f | head -1)
             [ -n "$p" ] && files+=("$p") || echo "::warning::нет $f"
           done

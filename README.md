@@ -1,5 +1,5 @@
 # DuPanel
-<sub>Windows 1.22 · Android 2.22 · Linux 3.22 · macOS 4.22 · iOS 5.22</sub>
+<sub>Windows 1.23 · Android 2.23 · Linux 3.23 · macOS 4.23 · iOS 5.23</sub>
 
 Dual-pane (orthodox) file manager for Windows, macOS, Linux, Android and iOS. Familiar function-key layout (F3–F8). One program, native on every system. Free, no ads; the app collects no data.
 
@@ -13,13 +13,15 @@ Versions: each system has its own version number. The leading digit is the syste
 
 | Platform | File |
 |---|---|
-| **Windows 10/11** (Intel/AMD) | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Version 1.22</sub> |
-| **Windows 11 on Arm** (Snapdragon PCs, such as Surface Pro and Surface Laptop with Snapdragon) | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Version 1.22</sub> |
-| **macOS 13 or later** (Apple Silicon and Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Version 4.22</sub> |
-| **Linux** (x64, desktops with GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Version 3.22</sub> |
-| **Android 8.0+** (arm64: almost every phone and tablet) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Version 2.22</sub> |
-| Android, universal (if the regular APK does not install: older and uncommon devices) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Version 2.22</sub> |
-| **iPhone and iPad**, iOS 15 or later (installed with your own Apple ID, see below) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Version 5.22</sub> |
+| **Windows 10/11** (Intel/AMD), installer | [DuPanel-Setup.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup.exe)<br><sub>Version 1.23</sub> |
+| **Windows 10/11**, portable | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Version 1.23</sub> |
+| **Windows 11 on Arm** (Snapdragon PCs, such as Surface Pro and Surface Laptop with Snapdragon), installer | [DuPanel-Setup-arm64.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup-arm64.exe)<br><sub>Version 1.23</sub> |
+| **Windows 11 on Arm**, portable | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Version 1.23</sub> |
+| **macOS 13 or later** (Apple Silicon and Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Version 4.23</sub> |
+| **Linux** (x64, desktops with GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Version 3.23</sub> |
+| **Android 8.0+** (arm64: almost every phone and tablet) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Version 2.23</sub> |
+| Android, universal (if the regular APK does not install: older and uncommon devices) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Version 2.23</sub> |
+| **iPhone and iPad**, iOS 15 or later (installed with your own Apple ID, see below) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Version 5.23</sub> |
 
 The links always lead to the release marked Latest. What is new in each version is in its release notes.
 
@@ -49,7 +51,7 @@ These packages are updated separately, so the release number in them can differ 
 
 ## Install and update
 
-**Windows.** Unpack the zip into any folder (for example `C:\Programs\DuPanel`) and run `DuPanel.exe`. Settings live next to it in `DuPanel.json` (in `%APPDATA%\DuPanel` if the folder is read-only) — the program is portable. If Windows shows “Windows protected your PC”, click More info → Run anyway: the program is not code-signed. To update, replace the folder contents.
+**Windows.** Installer: run `DuPanel-Setup.exe` (`DuPanel-Setup-arm64.exe` on Arm). It installs DuPanel for your user without administrator rights into `%LOCALAPPDATA%\Programs\DuPanel` with a Start menu shortcut; a new version installs over the old one, DuPanel updates itself, and it is removed in Settings → Apps (the settings file `DuPanel.json` in that folder stays). Portable version: unpack the zip into any folder (for example `C:\Programs\DuPanel`) and run `DuPanel.exe`. Settings live next to it in `DuPanel.json` (in `%APPDATA%\DuPanel` if the folder is read-only) — the program is portable. If Windows shows “Windows protected your PC”, click More info → Run anyway: the program is not code-signed. To update, replace the folder contents.
 
 **macOS.** Unpack and move DuPanel to Applications. DuPanel is not notarized by Apple, so macOS blocks the first launch of each new version you download. Open DuPanel and close the warning; do not choose Move to Trash. Then, on macOS 15 and later, open System Settings → Privacy & Security, scroll down to the message about DuPanel, click Open Anyway and confirm with your password or Touch ID; on macOS 14 and earlier Control-click DuPanel in Applications → Open, then Open again. To update, quit DuPanel (⌘Q), replace the app and allow it the same way.
 
@@ -94,13 +96,15 @@ Windows, Surface, Word, Excel and PowerPoint are trademarks of the Microsoft gro
 
 | Система | Файл |
 |---|---|
-| **Windows 10/11** (Intel/AMD) | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Версия 1.22</sub> |
-| **Windows 11 на Arm** (компьютеры со Snapdragon, например Surface Pro и Surface Laptop со Snapdragon) | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Версия 1.22</sub> |
-| **macOS 13 и новее** (Apple Silicon и Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Версия 4.22</sub> |
-| **Linux** (x64, рабочий стол с GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Версия 3.22</sub> |
-| **Android 8.0+** (arm64: почти все телефоны и планшеты) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Версия 2.22</sub> |
-| Android, универсальный (если обычный APK не ставится: старые и редкие устройства) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Версия 2.22</sub> |
-| **iPhone и iPad**, iOS 15 и новее (ставится своим Apple ID, см. ниже) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Версия 5.22</sub> |
+| **Windows 10/11** (Intel/AMD), установщик | [DuPanel-Setup.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup.exe)<br><sub>Версия 1.23</sub> |
+| **Windows 10/11**, переносная | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Версия 1.23</sub> |
+| **Windows 11 на Arm** (компьютеры со Snapdragon, например Surface Pro и Surface Laptop со Snapdragon), установщик | [DuPanel-Setup-arm64.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup-arm64.exe)<br><sub>Версия 1.23</sub> |
+| **Windows 11 на Arm**, переносная | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Версия 1.23</sub> |
+| **macOS 13 и новее** (Apple Silicon и Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Версия 4.23</sub> |
+| **Linux** (x64, рабочий стол с GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Версия 3.23</sub> |
+| **Android 8.0+** (arm64: почти все телефоны и планшеты) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Версия 2.23</sub> |
+| Android, универсальный (если обычный APK не ставится: старые и редкие устройства) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Версия 2.23</sub> |
+| **iPhone и iPad**, iOS 15 и новее (ставится своим Apple ID, см. ниже) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Версия 5.23</sub> |
 
 Ссылки всегда ведут на выпуск с отметкой Latest. Что нового в каждой версии — в описании её выпуска.
 
@@ -130,7 +134,7 @@ Windows, Surface, Word, Excel and PowerPoint are trademarks of the Microsoft gro
 
 ### Установка и обновление
 
-**Windows.** Распакуйте архив в любую папку (например, `C:\Programs\DuPanel`) и запустите `DuPanel.exe`. Настройки лежат рядом, в `DuPanel.json` (если папка только для чтения — в `%APPDATA%\DuPanel`), — программа портативная. Если Windows покажет «Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае»: у программы нет цифровой подписи. Для обновления замените содержимое папки.
+**Windows.** Установщик: запустите `DuPanel-Setup.exe` (на Arm — `DuPanel-Setup-arm64.exe`). Он ставит DuPanel для вашего пользователя без прав администратора в `%LOCALAPPDATA%\Programs\DuPanel` с ярлыком в «Пуске»; новая версия ставится поверх, DuPanel обновляется сам, удаляется в «Параметры → Приложения» (файл настроек `DuPanel.json` в этой папке остаётся). Переносная версия: распакуйте архив в любую папку (например, `C:\Programs\DuPanel`) и запустите `DuPanel.exe`. Настройки лежат рядом, в `DuPanel.json` (если папка только для чтения — в `%APPDATA%\DuPanel`), — программа портативная. Если Windows покажет «Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае»: у программы нет цифровой подписи. Для обновления замените содержимое папки.
 
 **macOS.** Распакуйте и перенесите DuPanel в «Программы». DuPanel не нотаризован Apple, поэтому macOS блокирует первый запуск каждой новой скачанной версии. Откройте DuPanel и закройте предупреждение; не выбирайте «Переместить в Корзину». Затем в macOS 15 и новее откройте «Системные настройки» → «Конфиденциальность и безопасность», прокрутите до сообщения о DuPanel, нажмите «Всё равно открыть» и подтвердите паролем или Touch ID; в macOS 14 и раньше — щелчок с Control по DuPanel в «Программах» → «Открыть», затем ещё раз «Открыть». Для обновления завершите DuPanel (⌘Q), замените программу и разрешите её так же.
 

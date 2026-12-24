@@ -1,5 +1,5 @@
 # DuPanel
-<sub>Windows 1.23 · Android 2.23 · Linux 3.23 · macOS 4.23 · iOS 5.23</sub>
+<sub>Windows 1.24 · Android 2.24 · Linux 3.24 · macOS 4.24 · iOS 5.24</sub>
 
 Dual-pane (orthodox) file manager for Windows, macOS, Linux, Android and iOS. Familiar function-key layout (F3–F8). One program, native on every system. Free, no ads; the app collects no data.
 
@@ -13,15 +13,15 @@ Versions: each system has its own version number. The leading digit is the syste
 
 | Platform | File |
 |---|---|
-| **Windows 10/11** (Intel/AMD), installer | [DuPanel-Setup.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup.exe)<br><sub>Version 1.23</sub> |
-| **Windows 10/11**, portable | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Version 1.23</sub> |
-| **Windows 11 on Arm** (Snapdragon PCs, such as Surface Pro and Surface Laptop with Snapdragon), installer | [DuPanel-Setup-arm64.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup-arm64.exe)<br><sub>Version 1.23</sub> |
-| **Windows 11 on Arm**, portable | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Version 1.23</sub> |
-| **macOS 13 or later** (Apple Silicon and Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Version 4.23</sub> |
-| **Linux** (x64, desktops with GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Version 3.23</sub> |
-| **Android 8.0+** (arm64: almost every phone and tablet) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Version 2.23</sub> |
-| Android, universal (if the regular APK does not install: older and uncommon devices) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Version 2.23</sub> |
-| **iPhone and iPad**, iOS 15 or later (installed with your own Apple ID, see below) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Version 5.23</sub> |
+| **Windows 10/11** (Intel/AMD), installer | [DuPanel-Setup.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup.exe)<br><sub>Version 1.24</sub> |
+| **Windows 10/11**, portable | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Version 1.24</sub> |
+| **Windows 11 on Arm** (Snapdragon PCs, such as Surface Pro and Surface Laptop with Snapdragon), installer | [DuPanel-Setup-arm64.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup-arm64.exe)<br><sub>Version 1.24</sub> |
+| **Windows 11 on Arm**, portable | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Version 1.24</sub> |
+| **macOS 13 or later** (Apple Silicon and Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Version 4.24</sub> |
+| **Linux** (x64, desktops with GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Version 3.24</sub> |
+| **Android 8.0+** (arm64: almost every phone and tablet) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Version 2.24</sub> |
+| Android, universal (if the regular APK does not install: older and uncommon devices) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Version 2.24</sub> |
+| **iPhone and iPad**, iOS 15 or later (installed with your own Apple ID, see below) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Version 5.24</sub> |
 
 The links always lead to the release marked Latest. What is new in each version is in its release notes.
 
@@ -96,15 +96,15 @@ Windows, Surface, Word, Excel and PowerPoint are trademarks of the Microsoft gro
 
 | Система | Файл |
 |---|---|
-| **Windows 10/11** (Intel/AMD), установщик | [DuPanel-Setup.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup.exe)<br><sub>Версия 1.23</sub> |
-| **Windows 10/11**, переносная | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Версия 1.23</sub> |
-| **Windows 11 на Arm** (компьютеры со Snapdragon, например Surface Pro и Surface Laptop со Snapdragon), установщик | [DuPanel-Setup-arm64.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup-arm64.exe)<br><sub>Версия 1.23</sub> |
-| **Windows 11 на Arm**, переносная | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Версия 1.23</sub> |
-| **macOS 13 и новее** (Apple Silicon и Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Версия 4.23</sub> |
-| **Linux** (x64, рабочий стол с GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Версия 3.23</sub> |
-| **Android 8.0+** (arm64: почти все телефоны и планшеты) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Версия 2.23</sub> |
-| Android, универсальный (если обычный APK не ставится: старые и редкие устройства) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Версия 2.23</sub> |
-| **iPhone и iPad**, iOS 15 и новее (ставится своим Apple ID, см. ниже) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Версия 5.23</sub> |
+| **Windows 10/11** (Intel/AMD), установщик | [DuPanel-Setup.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup.exe)<br><sub>Версия 1.24</sub> |
+| **Windows 10/11**, переносная | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Версия 1.24</sub> |
+| **Windows 11 на Arm** (компьютеры со Snapdragon, например Surface Pro и Surface Laptop со Snapdragon), установщик | [DuPanel-Setup-arm64.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup-arm64.exe)<br><sub>Версия 1.24</sub> |
+| **Windows 11 на Arm**, переносная | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Версия 1.24</sub> |
+| **macOS 13 и новее** (Apple Silicon и Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Версия 4.24</sub> |
+| **Linux** (x64, рабочий стол с GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Версия 3.24</sub> |
+| **Android 8.0+** (arm64: почти все телефоны и планшеты) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Версия 2.24</sub> |
+| Android, универсальный (если обычный APK не ставится: старые и редкие устройства) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Версия 2.24</sub> |
+| **iPhone и iPad**, iOS 15 и новее (ставится своим Apple ID, см. ниже) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Версия 5.24</sub> |
 
 Ссылки всегда ведут на выпуск с отметкой Latest. Что нового в каждой версии — в описании её выпуска.
 

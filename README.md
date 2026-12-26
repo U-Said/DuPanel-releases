@@ -76,7 +76,7 @@ About → Open-source components lists every component with its license and link
 
 ## Support the project
 
-DuPanel is free. If it helps you, you can [support the author with a voluntary donation](https://app.lava.top/4179967925).
+DuPanel is free. If it helps you, you can [support the author with a voluntary donation](https://app.lava.top/4179967925). If you like, mention DuPanel in your donation comment so the author knows which project you’re supporting.
 
 Windows, Surface, Word, Excel and PowerPoint are trademarks of the Microsoft group of companies. Apple, macOS, iPhone, iPad and Touch ID are trademarks of Apple Inc., registered in the U.S. and other countries and regions; App Store is a service mark of Apple Inc. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license. Android and Google Play are trademarks of Google LLC. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries. Snapdragon is a trademark of Qualcomm Incorporated. Arm is a registered trademark of Arm Limited (or its subsidiaries). Other names are trademarks of their respective owners. DuPanel is an independent product, not affiliated with, endorsed or sponsored by any of them.
 
@@ -159,7 +159,7 @@ Windows, Surface, Word, Excel and PowerPoint are trademarks of the Microsoft gro
 
 ### Поддержать проект
 
-DuPanel бесплатен. Если он вам полезен, можно [поддержать автора добровольным донатом](https://app.lava.top/4179967925).
+DuPanel бесплатен. Если он вам полезен, можно [поддержать автора добровольным донатом](https://app.lava.top/4179967925). Если хотите, укажите DuPanel в комментарии к донату, чтобы автор знал, какой проект вы поддерживаете.
 
 Windows, Surface, Word, Excel и PowerPoint — товарные знаки группы компаний Microsoft. Apple, macOS, iPhone, iPad и Touch ID — товарные знаки Apple Inc., зарегистрированные в США и других странах и регионах; App Store — знак обслуживания Apple Inc. IOS — товарный знак или зарегистрированный товарный знак Cisco в США и других странах, используется по лицензии. Android и Google Play — товарные знаки Google LLC. Linux® — зарегистрированный товарный знак Линуса Торвальдса в США и других странах. Snapdragon — товарный знак Qualcomm Incorporated. Arm — зарегистрированный товарный знак Arm Limited (или её дочерних компаний). Другие названия — товарные знаки их владельцев. DuPanel — независимый продукт, не связанный с этими компаниями, не одобренный и не спонсируемый ими.
 

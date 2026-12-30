@@ -189,7 +189,7 @@ jobs:
         shell: pwsh
         run: |
           flutter analyze
-          flutter test
+          flutter test -j 2 # two at a time: the server would run one, 25 minutes for the 26th release
 
       - name: Кэш библиотек плеера
         uses: actions/cache@v4
@@ -325,6 +325,25 @@ jobs:
             & build\update_apply_test\Release\update_apply_test.exe "$env:RUNNER_TEMP\dpu-test" 'U:\dpu-test'
             if ($LASTEXITCODE) { throw "update_apply_test: $LASTEXITCODE" }
           } finally { subst U: /D }
+
+      # `DuPanel.exe --unregister` (windows/runner/open_with.cpp, docs/open-with-26.md S10), on a private
+      # registry file. The real keys are checked with the installer below.
+      - name: Тесты «Открыть с помощью» — --unregister
+        shell: pwsh
+        run: |
+          $a = if ('${{ matrix.arch }}' -eq 'arm64') { 'ARM64' } else { 'x64' }
+          cmake -S windows/runner/test/open_with -B build/open_with_test -A $a
+          if ($LASTEXITCODE) { throw 'cmake configure' }
+          cmake --build build/open_with_test --config Release
+          if ($LASTEXITCODE) { throw 'cmake build' }
+          & build\open_with_test\Release\open_with_test.exe
+          if ($LASTEXITCODE) { throw "open_with_test: $LASTEXITCODE" }
+          cmake -S windows/runner/test/viewer_place -B build/viewer_place_test -A $a
+          if ($LASTEXITCODE) { throw 'cmake configure' }
+          cmake --build build/viewer_place_test --config Release
+          if ($LASTEXITCODE) { throw 'cmake build' }
+          & build\viewer_place_test\Release\viewer_place_test.exe
+          if ($LASTEXITCODE) { throw "viewer_place_test: $LASTEXITCODE" }
 
       - name: Проверка архитектуры и архив
         shell: pwsh
@@ -522,6 +541,7 @@ jobs:
         run: |
           flutter pub get
           flutter test test/temp_root_test.dart test/settings_file_test.dart test/quarantine_test.dart test/copy_mode_test.dart
+          flutter test test/settings_two_test.dart test/temp_two_test.dart test/launch_files_test.dart test/mac_open_test.dart test/update_viewer_test.dart
           flutter test test/net_test.dart --plain-name "FTP end-to-end macOS:"
 
       - name: Сборка macOS
@@ -572,6 +592,10 @@ jobs:
           plutil -p "$APP/Contents/Info.plist" | grep -E 'CFBundle(Identifier|ShortVersionString|Name|DisplayName)|LSMinimumSystemVersion'
           ditto -c -k --sequesterRsrc --keepParent "$APP" DuPanel-macOS.zip
           ls -la DuPanel-macOS.zip
+
+      - name: «Открыть с помощью» (macOS)
+        timeout-minutes: 20
+        run: bash tool/macos/test_open_with.sh build/macos/Build/Products/Release/DuPanel.app
 
       - uses: actions/upload-artifact@v4
         with:
@@ -659,6 +683,47 @@ jobs:
           done
           [ $ok = 1 ] && echo "DuPanel работает на iPhone и iPad" || exit 1
 
+      # «Открыть в DuPanel» (docs/open-with-26.md). simctl has no command that opens a file with a chosen
+      # app, so the simulator build of ios/Runner/SceneDelegate.swift takes the files from its arguments,
+      # as if iOS had handed them over: one at the start (the viewer alone), one more above it, then one
+      # over the panels. «read N» in the log: the file N was copied for the viewer.
+      - name: Файл другой программы в симуляторе (запуск файлом, второй файл, поверх панелей)
+        run: |
+          APP=build/ios/iphonesimulator/Runner.app
+          plutil -p "$APP/Info.plist" | grep -q 'public.data' || { echo "::error::Info.plist: нет типов файлов"; exit 1; }
+          U=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b > /dev/null
+          xcrun simctl install "$U" "$APP"
+          F="$RUNNER_TEMP/open"; mkdir -p "$F"
+          printf 'The first file\n' > "$F/first.txt"; printf 'The second file\n' > "$F/second.txt"
+          logged() { xcrun simctl spawn "$U" log show --start "$MARK" --style compact --predicate 'process == "Runner" AND eventMessage CONTAINS "DuPanel open:"' | { grep -v '^Filtering' || true; }; }
+          wait_for() {
+            for i in $(seq 45); do
+              if logged | grep -qF "DuPanel open: $1"; then echo "$1"; return 0; fi
+              sleep 2
+            done
+            echo "::error::DuPanel на iPhone: нет «$1» ($2)"; logged; return 1
+          }
+          shot() { sleep 5; xcrun simctl io "$U" screenshot "DuPanel-iOS-open-$1.png"; }
+          MARK=$(date '+%Y-%m-%d %H:%M:%S')
+          xcrun simctl launch "$U" tj.dupanel -DuPanelOpen "$F/first.txt" -DuPanelOpenLater "$F/second.txt"
+          wait_for 'read 1' 'запуск файлом'; wait_for 'shown' 'запуск файлом'; shot cold
+          xcrun simctl spawn "$U" notifyutil -p tj.dupanel.open
+          wait_for 'read 2' 'второй файл'; shot second
+          xcrun simctl terminate "$U" tj.dupanel; sleep 2
+          MARK=$(date '+%Y-%m-%d %H:%M:%S')
+          xcrun simctl launch "$U" tj.dupanel -DuPanelOpenLater "$F/second.txt"
+          sleep 40
+          if logged | grep -q 'DuPanel open:'; then echo "::error::Обычный запуск ждёт файл"; logged; exit 1; fi
+          xcrun simctl spawn "$U" notifyutil -p tj.dupanel.open
+          wait_for 'read 1' 'поверх панелей'; shot warm
+          xcrun simctl spawn "$U" launchctl list | grep -q 'tj.dupanel' || { echo "::error::DuPanel закрылся"; exit 1; }
+          # For the record only: whether the simulator gives a file link to DuPanel by itself.
+          MARK=$(date '+%Y-%m-%d %H:%M:%S'); sleep 1
+          xcrun simctl openurl "$U" "file://$F/first.txt" || true
+          sleep 5; logged | grep -F 'came' || echo "simctl openurl: файл не передан DuPanel"
+          xcrun simctl shutdown "$U"
+
       - uses: actions/upload-artifact@v4
         with:
           name: DuPanel-iOS
@@ -712,10 +777,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev \
             libstdc++-12-dev file patchelf nasm python3-pip libpulse-dev libasound2-dev \
-            libfreetype-dev libfribidi-dev libharfbuzz-dev libfontconfig-dev libbrotli-dev zlib1g-dev
+            libfreetype-dev libfribidi-dev libharfbuzz-dev libfontconfig-dev libbrotli-dev zlib1g-dev \
+            xdg-utils desktop-file-utils shared-mime-info libglib2.0-bin dash
           pip3 install --user 'meson==1.6.1'
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           echo "MPV_PREFIX=$RUNNER_TEMP/libmpv-prefix" >> "$GITHUB_ENV"
+
+      # «Open with» on Linux (docs/open-with-26.md S1, S2): the menu entry with its types never takes a
+      # default program over — with stand-ins for the desktop's tools, then with the real ones.
+      - name: Тесты install.sh («Открыть с помощью», программы по умолчанию)
+        run: |
+          TEST_SH=dash dash tool/linux/test_install.sh
+          TEST_SH=bash bash tool/linux/test_install.sh
+          sh tool/linux/test_install_desktop.sh
 
       - name: Flutter 3.50.0
         run: |
@@ -735,6 +809,7 @@ jobs:
         run: |
           flutter pub get
           flutter test test/temp_root_test.dart test/settings_file_test.dart test/quarantine_test.dart test/copy_mode_test.dart
+          flutter test test/settings_two_test.dart test/temp_two_test.dart test/launch_files_test.dart test/mac_open_test.dart test/update_viewer_test.dart
 
       - name: Кэш libmpv
         id: libmpv-cache

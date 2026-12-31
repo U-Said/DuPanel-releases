@@ -1,5 +1,5 @@
 # DuPanel
-<sub>Windows 1.25.1 · Android 2.25.1 · Linux 3.25.1 · macOS 4.25.1 · iOS 5.25.1</sub>
+<sub>Windows 1.26.1 · Android 2.26.1 · Linux 3.26.1 · macOS 4.26.1 · iOS 5.26.1</sub>
 
 Dual-pane (orthodox) file manager for Windows, macOS, Linux, Android and iOS. Familiar function-key layout (F3–F8). One program, native on every system. Free, no ads; the app collects no data.
 
@@ -13,15 +13,15 @@ Versions: each system has its own version number. The leading digit is the syste
 
 | Platform | File |
 |---|---|
-| **Windows 10/11** (Intel/AMD), installer | [DuPanel-Setup.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup.exe)<br><sub>Version 1.25.1</sub> |
-| **Windows 10/11**, portable | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Version 1.25.1</sub> |
-| **Windows 11 on Arm** (Snapdragon PCs, such as Surface Pro and Surface Laptop with Snapdragon), installer | [DuPanel-Setup-arm64.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup-arm64.exe)<br><sub>Version 1.25.1</sub> |
-| **Windows 11 on Arm**, portable | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Version 1.25.1</sub> |
-| **macOS 13 or later** (Apple Silicon and Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Version 4.25.1</sub> |
-| **Linux** (x64, desktops with GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Version 3.25.1</sub> |
-| **Android 8.0+** (arm64: almost every phone and tablet) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Version 2.25.1</sub> |
-| Android, universal (if the regular APK does not install: older and uncommon devices) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Version 2.25.1</sub> |
-| **iPhone and iPad**, iOS 15 or later (installed with your own Apple ID, see below) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Version 5.25.1</sub> |
+| **Windows 10/11** (Intel/AMD), installer | [DuPanel-Setup.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup.exe)<br><sub>Version 1.26.1</sub> |
+| **Windows 10/11**, portable | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Version 1.26.1</sub> |
+| **Windows 11 on Arm** (Snapdragon PCs, such as Surface Pro and Surface Laptop with Snapdragon), installer | [DuPanel-Setup-arm64.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup-arm64.exe)<br><sub>Version 1.26.1</sub> |
+| **Windows 11 on Arm**, portable | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Version 1.26.1</sub> |
+| **macOS 13 or later** (Apple Silicon and Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Version 4.26.1</sub> |
+| **Linux** (x64, desktops with GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Version 3.26.1</sub> |
+| **Android 8.0+** (arm64: almost every phone and tablet) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Version 2.26.1</sub> |
+| Android, universal (if the regular APK does not install: older and uncommon devices) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Version 2.26.1</sub> |
+| **iPhone and iPad**, iOS 15 or later (installed with your own Apple ID, see below) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Version 5.26.1</sub> |
 
 The links always lead to the release marked Latest. What is new in each version is in its release notes.
 
@@ -38,9 +38,9 @@ These packages are updated separately, so the release number in them can differ 
 - **Two panels** with drive buttons, a path line with the drive's free space (tap it to type a path), columns (name, type, size, modified, created, attributes), natural sorting, a jump to a name by typing its initial letter, a name filter, folder history and fast scrolling.
 - **Familiar function keys:** F3 view, F4 edit, F5 copy, F6 move, F7 new folder, F8 delete, Alt+F7 search, Ctrl+M multi-rename, Insert / Space / Shift+arrows / Num+ / Num− to select. Keyboard shortcuts can be reassigned. On a phone or tablet everything works by touch.
 - **Safe file operations:** progress with cancel, a question on every name conflict (replace, replace older, skip, rename); a file is written under a temporary name and gets its real name only when complete; a moved file is deleted only after its copy is complete. The copy window can be sent to the background, and the next operations wait their turn.
-- **Archives:** ZIP opens as a folder — copy in and out, pack, unpack, test. 7z, RAR, ISO, CAB, WIM and other archives open as read-only folders through the built-in 7-Zip; ZIP, 7z, RAR, TAR and more can be unpacked. RAR is unpack-only.
+- **Archives:** ZIP opens as a folder — copy in and out, pack, unpack, test. 7z and TAR (also with GZ, XZ, BZ2) open as folders too and can be changed: copy in, rename, delete, edit. RAR, ISO, CAB, WIM and other archives open as read-only folders through the built-in 7-Zip; ZIP, 7z, RAR, TAR and more can be unpacked. RAR is unpack-only.
 - **Network:** FTP and FTPS, SFTP (password or key, host key check), SMB network folders. “Save position” also keeps a server folder (without the password), and it opens again at the next start; if Android unloads DuPanel in the background, the panel comes back on the same server. Server folders can be bookmarks. Passwords are never saved.
-- **Viewer (F3):** text and code with highlighting in many encodings, hex, pictures (including HEIC, AVIF, JPEG XL and previews of camera RAW), audio and video in the built-in player, PDF, Markdown, CSV tables, Word, Excel, PowerPoint and OpenDocument documents, EPUB and FB2 books, fonts, archive contents. Documents, PDFs and archives with a password open after you enter it; the password is not saved.
+- **Viewer (F3, or “Open with” of your system):** text and code with highlighting in many encodings, hex, pictures (including HEIC, AVIF, JPEG XL and previews of camera RAW), audio and video in the built-in player, PDF, Markdown, CSV tables, Word, Excel, PowerPoint and OpenDocument documents, EPUB and FB2 books, fonts, archive contents. Documents, PDFs and archives with a password open after you enter it; the password is not saved.
 - **Editing:** a built-in text editor (F4). Word, Excel and PowerPoint files (.docx, .xlsx, .pptx and their macro-enabled versions) are edited right in the viewer: text, cells and formulas, rows, columns and sheets. PDF: form fields, notes, pen, highlighting, a picture of your signature, rotating and deleting pages. Everything you did not edit is kept as it was.
 - **Tools:** file search by name and content, multi-rename with preview (if one rename fails, all are rolled back), folder comparison and synchronization, file comparison, SHA-256 and MD5 checksums and checking against checksum lists, folder sizes, attributes, properties.
 - **Bookmarks and favorites:** Bookmarks for folders on the device or on a server, your own folder buttons above the panels, favorite apps or programs on the toolbar in your order and in groups.
@@ -96,15 +96,15 @@ Windows, Surface, Word, Excel and PowerPoint are trademarks of the Microsoft gro
 
 | Система | Файл |
 |---|---|
-| **Windows 10/11** (Intel/AMD), установщик | [DuPanel-Setup.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup.exe)<br><sub>Версия 1.25.1</sub> |
-| **Windows 10/11**, переносная | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Версия 1.25.1</sub> |
-| **Windows 11 на Arm** (компьютеры со Snapdragon, например Surface Pro и Surface Laptop со Snapdragon), установщик | [DuPanel-Setup-arm64.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup-arm64.exe)<br><sub>Версия 1.25.1</sub> |
-| **Windows 11 на Arm**, переносная | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Версия 1.25.1</sub> |
-| **macOS 13 и новее** (Apple Silicon и Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Версия 4.25.1</sub> |
-| **Linux** (x64, рабочий стол с GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Версия 3.25.1</sub> |
-| **Android 8.0+** (arm64: почти все телефоны и планшеты) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Версия 2.25.1</sub> |
-| Android, универсальный (если обычный APK не ставится: старые и редкие устройства) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Версия 2.25.1</sub> |
-| **iPhone и iPad**, iOS 15 и новее (ставится своим Apple ID, см. ниже) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Версия 5.25.1</sub> |
+| **Windows 10/11** (Intel/AMD), установщик | [DuPanel-Setup.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup.exe)<br><sub>Версия 1.26.1</sub> |
+| **Windows 10/11**, переносная | [DuPanel-Windows.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows.zip)<br><sub>Версия 1.26.1</sub> |
+| **Windows 11 на Arm** (компьютеры со Snapdragon, например Surface Pro и Surface Laptop со Snapdragon), установщик | [DuPanel-Setup-arm64.exe](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Setup-arm64.exe)<br><sub>Версия 1.26.1</sub> |
+| **Windows 11 на Arm**, переносная | [DuPanel-Windows-arm64.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Windows-arm64.zip)<br><sub>Версия 1.26.1</sub> |
+| **macOS 13 и новее** (Apple Silicon и Intel) | [DuPanel-macOS.zip](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-macOS.zip)<br><sub>Версия 4.26.1</sub> |
+| **Linux** (x64, рабочий стол с GTK 3) | [DuPanel-Linux.tar.gz](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-Linux.tar.gz)<br><sub>Версия 3.26.1</sub> |
+| **Android 8.0+** (arm64: почти все телефоны и планшеты) | [DuPanel-arm64.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-arm64.apk)<br><sub>Версия 2.26.1</sub> |
+| Android, универсальный (если обычный APK не ставится: старые и редкие устройства) | [DuPanel.apk](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel.apk)<br><sub>Версия 2.26.1</sub> |
+| **iPhone и iPad**, iOS 15 и новее (ставится своим Apple ID, см. ниже) | [DuPanel-iOS.ipa](https://github.com/U-Said/DuPanel-releases/releases/latest/download/DuPanel-iOS.ipa)<br><sub>Версия 5.26.1</sub> |
 
 Ссылки всегда ведут на выпуск с отметкой Latest. Что нового в каждой версии — в описании её выпуска.
 
@@ -121,9 +121,9 @@ Windows, Surface, Word, Excel and PowerPoint are trademarks of the Microsoft gro
 - **Две панели** с кнопками дисков, строкой пути со свободным местом диска (касание — ввод пути), колонками (имя, тип, размер, изменён, создан, атрибуты), естественной сортировкой, переходом к имени по первой букве, фильтром, историей папок и быстрой прокруткой.
 - **Привычные функциональные клавиши:** F3 просмотр, F4 правка, F5 копировать, F6 переместить, F7 папка, F8 удалить, Alt+F7 поиск, Ctrl+M групповое переименование, Insert / Пробел / Shift+стрелки / Num+ / Num− для выделения. Сочетания клавиш можно переназначить. На телефоне и планшете всё делается касаниями.
 - **Надёжные операции:** прогресс с отменой, вопрос при каждом совпадении имён (заменить, заменить более старые, пропустить, переименовать); файл пишется под временным именем и получает настоящее имя только целиком; перемещаемый файл удаляется только после полной копии. Окно копирования можно свернуть в фон, следующие операции ждут своей очереди.
-- **Архивы:** ZIP открывается как папка — копировать внутрь и наружу, упаковать, распаковать, проверить. 7z, RAR, ISO, CAB, WIM и другие архивы открываются как папки только для чтения через встроенный 7-Zip; распаковываются ZIP, 7z, RAR, TAR и другие. RAR только распаковывается.
+- **Архивы:** ZIP открывается как папка — копировать внутрь и наружу, упаковать, распаковать, проверить. 7z и TAR (и в GZ, XZ, BZ2) тоже открываются как папки, и их можно менять: копировать внутрь, переименовывать, удалять, править. RAR, ISO, CAB, WIM и другие архивы открываются как папки только для чтения через встроенный 7-Zip; распаковываются ZIP, 7z, RAR, TAR и другие. RAR только распаковывается.
 - **Сеть:** FTP и FTPS, SFTP (пароль или ключ, проверка ключа сервера), сетевые папки SMB. «Сохранить позицию» запоминает и папку на сервере (без пароля) — при следующем запуске она откроется снова; если Android выгрузил DuPanel в фоне, панель вернётся на тот же сервер. Папки на сервере можно добавить в закладки. Пароли не сохраняются.
-- **Просмотр (F3):** текст и код с подсветкой во многих кодировках, hex, картинки (в том числе HEIC, AVIF, JPEG XL и превью снимков RAW), аудио и видео во встроенном плеере, PDF, Markdown, таблицы CSV, документы Word, Excel, PowerPoint и OpenDocument, книги EPUB и FB2, шрифты, содержимое архивов. Документы, PDF и архивы с паролем открываются после ввода пароля; пароль не сохраняется.
+- **Просмотр (F3 или «Открыть с помощью» системы):** текст и код с подсветкой во многих кодировках, hex, картинки (в том числе HEIC, AVIF, JPEG XL и превью снимков RAW), аудио и видео во встроенном плеере, PDF, Markdown, таблицы CSV, документы Word, Excel, PowerPoint и OpenDocument, книги EPUB и FB2, шрифты, содержимое архивов. Документы, PDF и архивы с паролем открываются после ввода пароля; пароль не сохраняется.
 - **Правка:** встроенный редактор текста (F4). Файлы Word, Excel и PowerPoint (.docx, .xlsx, .pptx и их версии с макросами) правятся прямо в просмотрщике: текст, ячейки и формулы, строки, столбцы и листы. PDF: поля форм, заметки, перо, выделение маркером, рисунок подписи, поворот и удаление страниц. Всё, что вы не правили, остаётся как было.
 - **Инструменты:** поиск по имени и содержимому, групповое переименование с предпросмотром (если одно переименование не удалось, откатываются все), сравнение и синхронизация папок, сравнение файлов, контрольные суммы SHA-256 и MD5 и проверка по спискам сумм, размеры папок, атрибуты, свойства.
 - **Закладки и избранное:** «Закладки» на папки устройства и сервера, свои кнопки папок над панелями, избранные приложения или программы на панели инструментов в своём порядке и по группам.
